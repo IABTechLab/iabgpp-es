@@ -37,6 +37,8 @@ export * from "./UsMnGpcSegment.js";
 export * from "./UsMtCoreSegment.js";
 export * from "./UsMtGpcSegment.js";
 export * from "./UsNatGpcSegment.js";
+export * from "./UsNatV3CoreSegment.js";
+export * from "./UsNatV3GpcSegment.js";
 export * from "./UspV1CoreSegment.js";
 export * from "./UsOrCoreSegment.js";
 export * from "./UsOrGpcSegment.js";

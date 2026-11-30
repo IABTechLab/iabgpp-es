@@ -146,25 +146,32 @@ __gpp("removeEventListener", callback?, parameter?)
 | uspv1        | 6          | Notice                              | 2 bit int                                                      |
 | uspv1        | 6          | OptOutSale                          | 2 bit int                                                      |
 | uspv1        | 6          | LspaCovered                         | 2 bit int                                                      |
-| usnat        | 7          | Version                             | 6 bit int. Value is 1                                          |
-| usnat        | 7          | SharingNotice                       | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | SaleOptOutNotice                    | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | SharingOptOutNotice                 | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | TargetedAdvertisingOptOutNotice     | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | SensitiveDataProcessingOptOutNotice | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | SensitiveDataLimitUseNotice         | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | SaleOptOut                          | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | SharingOptOut                       | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | TargetedAdvertisingOptOut           | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | SensitiveDataProcessing             | 2 bit int array of size 16. 0=Not applicable, 1=Yes, 2=No      |
-| usnat        | 7          | KnownChildSensitiveDataConsents     | 2 bit int array of size 3. 0=Not applicable, 1=Yes, 2=No       |
-| usnat        | 7          | PersonalDataConsents                | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | MspaCoveredTransaction              | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | MspaOptOutOptionMode                | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | MspaServiceProviderMode             | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
-| usnat        | 7          | GpcSegmentType                      | 2 bit int. Value is 1                                          |
-| usnat        | 7          | GpcSegmentIncluded                  | Boolean. Default is true                                       |
+| usnat        | 7          | SectionId                           | 6 bit int. Value is 7                                          |
+| usnat        | 7          | Version                             | 6 bit int. Value is 3 (1 or 2 for decoded legacy strings)      |
+| usnat        | 7          | SubSections                         | Fibonacci integer range. Value is [1]                          |
+| usnat        | 7          | MspaVersion                         | 6 bit int                                                      |
+| usnat        | 7          | MspaNotice                          | 2 bit int. 1=Yes, 2=No. Default is 1                           |
+| usnat        | 7          | MspaOptOut                          | 2 bit int. 0=Not applicable, 1=Opted out, 2=Did not opt out    |
+| usnat        | 7          | MspaId                              | 14 bit int. MSPA signatory identifier                          |
+| usnat        | 7          | SubsectionType                      | 2 bit int. Value is 1                                          |
 | usnat        | 7          | Gpc                                 | Boolean                                                        |
+| usnat (v1/2) | 7          | SharingNotice                       | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | SaleOptOutNotice                    | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | SharingOptOutNotice                 | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | TargetedAdvertisingOptOutNotice     | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | SensitiveDataProcessingOptOutNotice | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | SensitiveDataLimitUseNotice         | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | SaleOptOut                          | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | SharingOptOut                       | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | TargetedAdvertisingOptOut           | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | SensitiveDataProcessing             | Legacy only. 2 bit int array of size 16                        |
+| usnat (v1/2) | 7          | KnownChildSensitiveDataConsents     | Legacy only. 2 bit int array of size 3                         |
+| usnat (v1/2) | 7          | PersonalDataConsents                | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | MspaCoveredTransaction              | Legacy only. 2 bit int. 1=Yes, 2=No                            |
+| usnat (v1/2) | 7          | MspaOptOutOptionMode                | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | MspaServiceProviderMode             | Legacy only. 2 bit int. 0=Not applicable, 1=Yes, 2=No          |
+| usnat (v1/2) | 7          | GpcSegmentType                      | Legacy only. 2 bit int. Value is 1                             |
+| usnat (v1/2) | 7          | GpcSegmentIncluded                  | Legacy only. Boolean                                           |
 | usca         | 8          | Version                             | 6 bit int. Value is 1                                          |
 | usca         | 8          | SaleOptOutNotice                    | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |
 | usca         | 8          | SharingOptOutNotice                 | 2 bit int. 0=Not applicable, 1=Yes, 2=No                       |

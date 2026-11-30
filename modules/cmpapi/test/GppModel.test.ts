@@ -73,7 +73,7 @@ describe("manifest.GppModel", (): void => {
     gppModel.setFieldValue("tcfcav1", "Created", utcDateTime);
     gppModel.setFieldValue("tcfcav1", "LastUpdated", utcDateTime);
     gppModel.setFieldValue("uspv1", "Version", 1);
-    gppModel.setFieldValue("usnat", "Version", 1);
+    gppModel.setFieldValue("usnat", "MspaVersion", 1);
     gppModel.setFieldValue("usca", "Version", 1);
     gppModel.setFieldValue("usva", "Version", 1);
     gppModel.setFieldValue("usco", "Version", 1);
@@ -122,12 +122,41 @@ describe("manifest.GppModel", (): void => {
 
     let gppString = gppModel.encode();
     expect(gppString).to.eql(
-      "DBACOcGA~CPSG_8APSG_8ANwAAAENAAFgAAAAAAAAAAAAAAAAAAAA.IAAA.YAAAAAAAAAAA~BPSG_8APSG_8AAAAAAENAACAAAAAAAAAAAAAAAAAAA.YAAAAAAAAAA~1---~BAAAAAAAAQA.QA~BAAAAABA.QA~BAAAABA~BAAAAEA.QA~BAAAAAQA~BAAAAAEA.QA~BAAAAABA~BAAAAABA.QA~BAAAAAABAA.QA~BAAAAAQA.QA~BAAAAAABAA.QA~BAAAAAQA.QA~BAAAAAQA.QA~BAAAAABA.QA~BAAAAAAAQA.QA~BAAAAAQA.QA~BAAAAAQA.QA~BQAA.QA~BQAA.AAA~BQAA.AAA~BQAA.AAA"
+      "DBACOcGA~CPSG_8APSG_8ANwAAAENAAFgAAAAAAAAAAAAAAAAAAAA.IAAA.YAAAAAAAAAAA~BPSG_8APSG_8AAAAAAENAACAAAAAAAAAAAAAAAAAAA.YAAAAAAAAAA~1---~HDABYKAAAA.QA~BAAAAABA.QA~BAAAABA~BAAAAEA.QA~BAAAAAQA~BAAAAAEA.QA~BAAAAABA~BAAAAABA.QA~BAAAAAABAA.QA~BAAAAAQA.QA~BAAAAAABAA.QA~BAAAAAQA.QA~BAAAAAQA.QA~BAAAAABA.QA~BAAAAAAAQA.QA~BAAAAAQA.QA~BAAAAAQA.QA~BQAA.QA~BQAA.AAA~BQAA.AAA~BQAA.AAA"
     );
   });
 
-  it("should encode usnat v1 with v1 values", (): void => {
+  it("should encode usnat v3", (): void => {
     let gppModel = new GppModel();
+    gppModel.setFieldValue("usnat", "MspaVersion", 5);
+    gppModel.setFieldValue("usnat", "MspaNotice", 2);
+    gppModel.setFieldValue("usnat", "MspaOptOut", 1);
+    gppModel.setFieldValue("usnat", "MspaId", 16383);
+    gppModel.setFieldValue("usnat", "Gpc", true);
+
+    let gppString = gppModel.encode();
+    expect(gppString).to.eql("DBABLA~HDABYs__4A.YA");
+  });
+
+  it("should decode usnat v3", (): void => {
+    let gppModel = new GppModel("DBABLA~HDABYs__4A.YA");
+
+    expect(gppModel.getSectionIds()).to.eql([7]);
+    expect(gppModel.getSection("usnat")).to.eql({
+      SectionId: 7,
+      Version: 3,
+      SubSections: [1],
+      MspaVersion: 5,
+      MspaNotice: 2,
+      MspaOptOut: 1,
+      MspaId: 16383,
+      SubsectionType: 1,
+      Gpc: true,
+    });
+  });
+
+  it("should encode usnat v1 with v1 values", (): void => {
+    let gppModel = new GppModel("DBABLA~CAAAAAAAAABA.QA");
     gppModel.setFieldValue("usnat", "Version", 1);
     gppModel.setFieldValue("usnat", "SensitiveDataProcessing", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
     gppModel.setFieldValue("usnat", "KnownChildSensitiveDataConsents", [1, 1]);
@@ -137,7 +166,7 @@ describe("manifest.GppModel", (): void => {
   });
 
   it("should encode usnat v1 with v2 values", (): void => {
-    let gppModel = new GppModel();
+    let gppModel = new GppModel("DBABLA~CAAAAAAAAABA.QA");
     gppModel.setFieldValue("usnat", "Version", 1);
     gppModel.setFieldValue("usnat", "SensitiveDataProcessing", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
     gppModel.setFieldValue("usnat", "KnownChildSensitiveDataConsents", [1, 1, 1]);
@@ -147,7 +176,7 @@ describe("manifest.GppModel", (): void => {
   });
 
   it("should encode usnat v2 with v1 values", (): void => {
-    let gppModel = new GppModel();
+    let gppModel = new GppModel("DBABLA~CAAAAAAAAABA.QA");
     gppModel.setFieldValue("usnat", "SensitiveDataProcessing", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
     gppModel.setFieldValue("usnat", "KnownChildSensitiveDataConsents", [1, 1]);
 
@@ -156,7 +185,7 @@ describe("manifest.GppModel", (): void => {
   });
 
   it("should encode usnat v2 with v2 values", (): void => {
-    let gppModel = new GppModel();
+    let gppModel = new GppModel("DBABLA~CAAAAAAAAABA.QA");
     gppModel.setFieldValue("usnat", "SensitiveDataProcessing", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
     gppModel.setFieldValue("usnat", "KnownChildSensitiveDataConsents", [1, 1, 1]);
 
