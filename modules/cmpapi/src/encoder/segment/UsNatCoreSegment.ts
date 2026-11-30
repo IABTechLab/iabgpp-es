@@ -9,10 +9,14 @@ import { ValidationError } from "../error/ValidationError.js";
 import { EncodableBitStringFields } from "../field/EncodableBitStringFields.js";
 import { USNAT_CORE_SEGMENT_FIELD_NAMES } from "../field/UsNatField.js";
 import { UsNatField } from "../field/UsNatField.js";
-import { UsNat } from "../section/UsNat.js";
 import { AbstractLazilyEncodableSegment } from "./AbstractLazilyEncodableSegment.js";
 
+/**
+ * Core segment for US National versions 1 and 2. New strings are encoded with UsNatV3CoreSegment.
+ */
 export class UsNatCoreSegment extends AbstractLazilyEncodableSegment<EncodableBitStringFields> {
+  public static readonly LEGACY_VERSION = 2;
+
   private base64UrlEncoder: AbstractBase64UrlEncoder = CompressedBase64UrlEncoder.getInstance();
   private bitStringEncoder: BitStringEncoder = BitStringEncoder.getInstance();
 
@@ -54,7 +58,7 @@ export class UsNatCoreSegment extends AbstractLazilyEncodableSegment<EncodableBi
     })();
 
     let fields: EncodableBitStringFields = new EncodableBitStringFields();
-    fields.put(UsNatField.VERSION.toString(), new EncodableFixedInteger(6, UsNat.VERSION));
+    fields.put(UsNatField.VERSION.toString(), new EncodableFixedInteger(6, UsNatCoreSegment.LEGACY_VERSION));
     fields.put(
       UsNatField.SHARING_NOTICE.toString(),
       new EncodableFixedInteger(2, 0).withValidator(nullableBooleanAsTwoBitIntegerValidator)
